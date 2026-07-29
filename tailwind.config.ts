@@ -105,6 +105,18 @@ export default {
         "lim-testo": ["var(--font-lim-testo)", "system-ui", "sans-serif"],
       },
 
+      // Spigoli: la pelle «Netta». Tutto vicino ai 5px — strumento da banco,
+      // non applicazione. `rounded-full` resta pieno: serve alle pastiglie.
+      // Ramo design/componenti-base.
+      borderRadius: {
+        DEFAULT: "5px",
+        sm: "3px",
+        md: "5px",
+        lg: "6px",
+        xl: "8px",
+        "2xl": "10px",
+      },
+
       // Movimento. Dentro il gestionale: solo conferma, mai decorazione.
       // `fuoco` è la messa a fuoco del portale e qui dentro non si usa.
       transitionDuration: { scatto: "110ms", fuoco: "240ms" },

@@ -148,7 +148,7 @@ export default async function ClientePage({
             </Badge>
             {eta !== null && <Badge tinta="neutro">{eta} anni</Badge>}
             {cliente.tutore_legale && (
-              <Badge tinta="ottone">Tutore: {cliente.tutore_legale}</Badge>
+              <Badge tinta="neutro">Tutore: {cliente.tutore_legale}</Badge>
             )}
             {cliente.non_contattare && <Badge tinta="neutro">Non contattare</Badge>}
             {cliente.consenso_marketing ? (

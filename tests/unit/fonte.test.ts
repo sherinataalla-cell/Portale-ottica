@@ -14,13 +14,20 @@ import { tintaFonte } from "@/components/ui";
 
 describe("tintaFonte (components/ui.tsx)", () => {
   it("mappa ogni fonte alla tinta attesa del badge", () => {
+    // Aggiornata dal ramo `design/componenti-base`. Le fonti sono PROVENIENZE,
+    // non stati: in un elenco di trenta buste trenta pastiglie colorate sono
+    // rumore, e verde/blu qui litigavano con verde/blu delle pipeline. Restano
+    // neutre tutte tranne quelle che arrivano dal canale Limpidia — lì l'ambra
+    // dice «questa te l'abbiamo portata noi», ed è l'unica volta in cui come
+    // provenienza vale quello che costa.
+    // `convenzione` era ottone: se va distinta a colpo d'occhio, è una riga.
     const attese: Record<string, string> = {
       banco: "neutro",
-      app: "verde",
-      convenzione: "ottone",
+      app: "ambra",
+      convenzione: "neutro",
       import: "neutro",
       qr_vetrina: "ambra",
-      sito_negozio: "blu",
+      sito_negozio: "ambra",
       portale: "ambra",
     };
     for (const [fonte, tinta] of Object.entries(attese)) {

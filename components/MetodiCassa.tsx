@@ -26,7 +26,7 @@ export function SeedMetodi() {
   const [stato, run, inCorso] = useActionState(seedMetodiPagamento, null);
   return (
     <form action={run} className="space-y-2">
-      <button type="submit" disabled={inCorso} className={`${btn} bg-ottone text-white hover:bg-ottone-scuro`}>
+      <button type="submit" disabled={inCorso} className={`${btn} bg-ambra2-500 text-white hover:bg-ambra2-700`}>
         {inCorso ? "Creo…" : "Crea i metodi di base"}
       </button>
       <Errore msg={stato?.errore} />
@@ -56,7 +56,7 @@ export function NuovoMetodo() {
         <input name="ordine" type="number" min={0} step={1} defaultValue={9} placeholder="Ordine" className={`${inputCls} diottria`} />
       </div>
       <label className="flex items-center gap-2 text-sm text-inchiostro">
-        <input type="checkbox" name="tracciabile" defaultChecked className="h-4 w-4 accent-[#A67C42]" /> Tracciabile
+        <input type="checkbox" name="tracciabile" defaultChecked className="h-4 w-4 accent-ambra2-500" /> Tracciabile
       </label>
       <Errore msg={stato?.errore} />
       <div className="flex gap-2">
@@ -77,11 +77,11 @@ export function RigaMetodo({ metodo }: { metodo: MetodoPagamentoRow }) {
         <p className="text-[11px] text-faint">{TIPI[metodo.tipo] ?? metodo.tipo}{caparra ? " · non disattivabile" : ""}</p>
       </div>
       <label className="flex items-center gap-1.5 text-xs text-soft">
-        <input type="checkbox" name="tracciabile" defaultChecked={metodo.tracciabile} className="h-4 w-4 accent-[#A67C42]" /> tracciabile
+        <input type="checkbox" name="tracciabile" defaultChecked={metodo.tracciabile} className="h-4 w-4 accent-ambra2-500" /> tracciabile
       </label>
       <input name="ordine" type="number" min={0} step={1} defaultValue={metodo.ordine} className={`${inputCls} diottria w-16 !px-2 !py-1`} aria-label="ordine" />
       <label className="flex items-center gap-1.5 text-xs text-soft">
-        <input type="checkbox" name="attivo" defaultChecked={metodo.attivo} disabled={caparra} className="h-4 w-4 accent-[#A67C42]" /> attivo
+        <input type="checkbox" name="attivo" defaultChecked={metodo.attivo} disabled={caparra} className="h-4 w-4 accent-ambra2-500" /> attivo
       </label>
       <button type="submit" disabled={inCorso} className="rounded-lg border border-linea bg-white px-3 py-1.5 text-xs font-semibold text-inchiostro hover:bg-carta disabled:opacity-50">
         {inCorso ? "…" : "Salva"}

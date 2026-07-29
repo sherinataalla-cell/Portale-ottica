@@ -13,7 +13,7 @@ function nn(s: string): number {
 function coloreDiff(d: number): string {
   const a = Math.abs(d);
   if (a < 0.005) return "text-verde";
-  if (a <= 0.05) return "text-ambra";
+  if (a <= 0.05) return "text-blu2-700";
   return "text-rosso";
 }
 
@@ -129,7 +129,7 @@ export default function WizardChiusura({
           emesse {fmtEuro(caparre.emesse)} · scontate {fmtEuro(caparre.scontate)} · rese {fmtEuro(caparre.rese)} · incamerate {fmtEuro(caparre.incamerate)}
         </p>
         {caparre.senzaMetodo > 0 && (
-          <p className="text-[11px] text-ambra">
+          <p className="text-[11px] text-blu2-700">
             Caparre senza metodo registrato: {fmtEuro(caparre.senzaMetodo)} (fuori dal conteggio per metodo).
           </p>
         )}
@@ -137,7 +137,7 @@ export default function WizardChiusura({
       </Card>
 
       <div className="flex justify-end">
-        <button type="submit" disabled={inCorso} className="rounded-xl bg-ottone px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ottone-scuro disabled:opacity-50">
+        <button type="submit" disabled={inCorso} className="rounded-xl bg-ambra2-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ambra2-700 disabled:opacity-50">
           {inCorso ? "Chiudo…" : "Chiudi la giornata"}
         </button>
       </div>

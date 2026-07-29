@@ -82,7 +82,7 @@ export default function ClienteForm({ cliente }: { cliente?: ClienteRow }) {
               type="checkbox"
               name="non_contattare"
               defaultChecked={cliente?.non_contattare ?? false}
-              className="mt-0.5 h-4 w-4 accent-[#A67C42]"
+              className="mt-0.5 h-4 w-4 accent-ambra2-500"
             />
             <span className="text-sm text-inchiostro">
               Non contattare per promozioni
@@ -158,7 +158,7 @@ export default function ClienteForm({ cliente }: { cliente?: ClienteRow }) {
               type="checkbox"
               name="consenso_marketing"
               defaultChecked={cliente?.consenso_marketing ?? false}
-              className="mt-0.5 h-4 w-4 accent-[#A67C42]"
+              className="mt-0.5 h-4 w-4 accent-ambra2-500"
             />
             <span className="text-sm text-inchiostro">
               Consenso marketing

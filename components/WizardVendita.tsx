@@ -122,7 +122,7 @@ export default function WizardVendita({
         {cliente ? (
           <div className="flex items-center justify-between rounded-xl border border-linea bg-white px-3 py-2">
             <span className="text-sm font-semibold text-inchiostro">{cliente.cognome} {cliente.nome}</span>
-            {!consegna && <button type="button" onClick={() => setCliente(null)} className="text-xs font-semibold text-ottone-scuro hover:underline">Cambia</button>}
+            {!consegna && <button type="button" onClick={() => setCliente(null)} className="text-xs font-semibold text-ambra2-700 hover:underline">Cambia</button>}
           </div>
         ) : (
           <div className="relative">
@@ -144,7 +144,7 @@ export default function WizardVendita({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-faint">Righe</p>
           <div className="flex flex-wrap gap-1.5">
-            <button type="button" onClick={() => setCatAperto((v) => !v)} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${catAperto ? "border-inchiostro bg-inchiostro text-carta" : "border-ottone bg-ottone-soft text-ottone-scuro"}`}>
+            <button type="button" onClick={() => setCatAperto((v) => !v)} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${catAperto ? "border-inchiostro bg-inchiostro text-carta" : "border-ambra2-500 bg-ambra2-50 text-ambra2-700"}`}>
               <PackageSearch size={13} /> Da catalogo
             </button>
             <button type="button" onClick={() => setRighe((r) => [...r, { ...rigaVuota }])} className="inline-flex items-center gap-1.5 rounded-full border border-linea bg-white px-3 py-1 text-xs font-medium text-soft hover:border-faint hover:text-inchiostro">
@@ -186,7 +186,7 @@ export default function WizardVendita({
               </select>
             </div>
             <label className="flex items-center gap-2 text-xs text-soft">
-              <input type="checkbox" checked={r.dm} onChange={(e) => setRiga(i, { dm: e.target.checked })} className="h-4 w-4 accent-[#A67C42]" /> Dispositivo medico (DM)
+              <input type="checkbox" checked={r.dm} onChange={(e) => setRiga(i, { dm: e.target.checked })} className="h-4 w-4 accent-ambra2-500" /> Dispositivo medico (DM)
             </label>
           </div>
         ))}
@@ -256,20 +256,20 @@ export default function WizardVendita({
             <Field label="Codice fiscale cliente"><input name="cf_cliente" className={`${inputCls} f-mono uppercase`} defaultValue={cfIniziale ?? cliente?.codice_fiscale ?? ""} maxLength={16} /></Field>
           </div>
           <label className="flex items-start gap-3 text-sm text-inchiostro">
-            <input type="checkbox" name="opposizione_ts" className="mt-0.5 h-4 w-4 accent-[#A67C42]" />
+            <input type="checkbox" name="opposizione_ts" className="mt-0.5 h-4 w-4 accent-ambra2-500" />
             <span>Opposizione Sistema TS<span className="block text-xs text-faint">il documento non andrà trasmesso al Sistema TS.</span></span>
           </label>
           {!consegna && (
             <div className="rounded-xl border border-linea bg-carta p-3">
               <label className="flex items-start gap-3 text-sm text-inchiostro">
-                <input type="checkbox" name="riallineamento" checked={riallineamento} onChange={(e) => setRiall(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#A67C42]" />
+                <input type="checkbox" name="riallineamento" checked={riallineamento} onChange={(e) => setRiall(e.target.checked)} className="mt-0.5 h-4 w-4 accent-ambra2-500" />
                 <span>Vendita di riallineamento (emergenza)<span className="block text-xs text-faint">l'unico modo per retrodatare: richiede numero e data del documento emesso a mano.</span></span>
               </label>
               {riallineamento && (
                 <>
                   <Field label="Data vendita (passata)" className="mt-2"><input name="data_vendita" type="date" value={dataVendita} onChange={(e) => setDataVendita(e.target.value)} className={inputCls} /></Field>
                   {giornoChiuso && (
-                    <p className="mt-2 rounded-lg border border-ambra/40 bg-ambra-soft px-3 py-2 text-xs text-ambra">
+                    <p className="mt-2 rounded-lg border border-blu2-500/40 bg-blu2-50 px-3 py-2 text-xs text-blu2-700">
                       Questa giornata è già chiusa: la vendita resterà fuori dalle quadrature (comparirà nella lista, non nella chiusura).
                     </p>
                   )}
@@ -282,7 +282,7 @@ export default function WizardVendita({
       </details>
 
       <div className="flex justify-end">
-        <button type="submit" disabled={inCorso || !righeValide || !quadra} className="rounded-xl bg-ottone px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ottone-scuro disabled:opacity-50">
+        <button type="submit" disabled={inCorso || !righeValide || !quadra} className="rounded-xl bg-ambra2-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ambra2-700 disabled:opacity-50">
           {inCorso ? "Registro…" : consegna ? "Consegna e incassa" : "Registra vendita"}
         </button>
       </div>

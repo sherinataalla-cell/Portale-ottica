@@ -22,4 +22,5 @@ input.diottria {
   font-variant-numeric: tabular-nums;
 }
 
-::selection { background: #efe4d3; }
+/* ambra2-100: la selezione segue l'accento nuovo */
+::selection { background: #fae2d7; }

@@ -114,12 +114,12 @@ export default function PrescrizioneForm({
 
       {/* Gate consenso dati sanitari (A6): obbligatorio se il cliente non l'ha ancora dato */}
       {!consensoSanitario && (
-        <Card className="space-y-2 border-ottone/40 bg-ottone-soft">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ottone-scuro">
+        <Card className="space-y-2 border-ambra2-500/40 bg-ambra2-50">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ambra2-700">
             Consenso dati sanitari
           </p>
           <label className="flex items-start gap-3 text-sm text-inchiostro">
-            <input type="checkbox" name="consenso_dati_sanitari" required className="mt-0.5 h-4 w-4 accent-[#A67C42]" />
+            <input type="checkbox" name="consenso_dati_sanitari" required className="mt-0.5 h-4 w-4 accent-ambra2-500" />
             <span>
               Il cliente ha firmato l&apos;informativa e acconsente al trattamento dei dati sanitari.
               <span className="block text-xs text-soft">
@@ -208,7 +208,7 @@ export default function PrescrizioneForm({
                 key={t.nome}
                 type="button"
                 onClick={() => applicaTemplate(t)}
-                className="rounded-full border border-linea bg-carta px-3 py-1 text-xs font-medium text-soft transition-colors hover:border-ottone hover:text-ottone-scuro"
+                className="rounded-full border border-linea bg-carta px-3 py-1 text-xs font-medium text-soft transition-colors hover:border-ambra2-500 hover:text-ambra2-700"
               >
                 {t.nome}
               </button>

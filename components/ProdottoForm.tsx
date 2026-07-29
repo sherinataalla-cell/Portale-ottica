@@ -153,7 +153,7 @@ export default function ProdottoForm({ prodotto }: { prodotto?: ProdottoRow }) {
 
       <Card className="space-y-3">
         <label className="flex items-start gap-3">
-          <input type="checkbox" name="visibile_sito" defaultChecked={prodotto?.visibile_sito ?? false} className="mt-0.5 h-4 w-4 accent-[#A67C42]" />
+          <input type="checkbox" name="visibile_sito" defaultChecked={prodotto?.visibile_sito ?? false} className="mt-0.5 h-4 w-4 accent-ambra2-500" />
           <span className="text-sm text-inchiostro">
             Visibile sul sito pubblico
             <span className="block text-xs text-faint">
@@ -163,7 +163,7 @@ export default function ProdottoForm({ prodotto }: { prodotto?: ProdottoRow }) {
         </label>
         {prodotto && (
           <label className="flex items-start gap-3">
-            <input type="checkbox" name="attivo" defaultChecked={prodotto.attivo} className="mt-0.5 h-4 w-4 accent-[#A67C42]" />
+            <input type="checkbox" name="attivo" defaultChecked={prodotto.attivo} className="mt-0.5 h-4 w-4 accent-ambra2-500" />
             <span className="text-sm text-inchiostro">
               Prodotto attivo
               <span className="block text-xs text-faint">

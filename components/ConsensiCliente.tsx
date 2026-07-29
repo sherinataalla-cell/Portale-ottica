@@ -29,7 +29,7 @@ export function BannerConsensi({
   ].filter(Boolean);
 
   return (
-    <div className="mb-4 rounded-xl border border-ottone/40 bg-ottone-soft px-4 py-3">
+    <div className="mb-4 rounded-xl border border-ambra2-500/40 bg-ambra2-50 px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm text-inchiostro">
           {mancanti.map((m, i) => (
@@ -37,7 +37,7 @@ export function BannerConsensi({
           ))}
         </div>
         {!aperto && (
-          <button type="button" onClick={() => setAperto(true)} className={`${btn} bg-ottone text-white hover:bg-ottone-scuro`}>
+          <button type="button" onClick={() => setAperto(true)} className={`${btn} bg-ambra2-500 text-white hover:bg-ambra2-700`}>
             Registra consensi
           </button>
         )}
@@ -48,7 +48,7 @@ export function BannerConsensi({
           {mancaMarketing && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto] sm:items-center">
               <label className="flex items-start gap-2 text-sm text-inchiostro">
-                <input type="checkbox" name="consenso_marketing" className="mt-0.5 h-4 w-4 accent-[#A67C42]" />
+                <input type="checkbox" name="consenso_marketing" className="mt-0.5 h-4 w-4 accent-ambra2-500" />
                 <span>Consenso marketing<span className="block text-xs text-faint">Richiami e promozioni.</span></span>
               </label>
               <input name="data_marketing" type="date" defaultValue={oggi} className={inputCls} aria-label="data consenso marketing" />
@@ -57,7 +57,7 @@ export function BannerConsensi({
           {mancaSanitario && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto] sm:items-center">
               <label className="flex items-start gap-2 text-sm text-inchiostro">
-                <input type="checkbox" name="consenso_dati_sanitari" className="mt-0.5 h-4 w-4 accent-[#A67C42]" />
+                <input type="checkbox" name="consenso_dati_sanitari" className="mt-0.5 h-4 w-4 accent-ambra2-500" />
                 <span>Consenso dati sanitari<span className="block text-xs text-faint">Art. 9 GDPR: serve per le prescrizioni.</span></span>
               </label>
               <input name="data_sanitario" type="date" defaultValue={oggi} className={inputCls} aria-label="data consenso sanitario" />

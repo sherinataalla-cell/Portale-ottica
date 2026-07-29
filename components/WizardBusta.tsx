@@ -225,7 +225,7 @@ export default function WizardBusta({
                 key={t}
                 className={`flex cursor-pointer flex-col gap-0.5 rounded-xl border px-4 py-3 transition-colors ${
                   tipoLavoro === t
-                    ? "border-ottone bg-ottone-soft"
+                    ? "border-ambra2-500 bg-ambra2-50"
                     : "border-linea bg-white hover:border-faint"
                 }`}
               >
@@ -236,7 +236,7 @@ export default function WizardBusta({
                     value={t}
                     checked={tipoLavoro === t}
                     onChange={() => setTipoLavoro(t)}
-                    className="h-4 w-4 accent-[#A67C42]"
+                    className="h-4 w-4 accent-ambra2-500"
                   />
                   <span className="text-sm font-semibold text-inchiostro">
                     {ETICHETTE_TIPO_LAVORO[t]}
@@ -348,7 +348,7 @@ export default function WizardBusta({
                     type="checkbox"
                     name="trattamenti"
                     value={t}
-                    className="h-4 w-4 accent-[#A67C42]"
+                    className="h-4 w-4 accent-ambra2-500"
                   />
                   {t}
                 </label>
@@ -374,11 +374,11 @@ export default function WizardBusta({
           <fieldset className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <legend className="mb-1 text-[11px] uppercase tracking-wide text-faint">Tipo di garanzia</legend>
             <label className="flex items-start gap-2 rounded-xl border border-linea bg-carta px-3 py-2 text-sm">
-              <input type="radio" name="garanzia_tipo" value="servizio" defaultChecked className="mt-0.5 accent-[#A67C42]" />
+              <input type="radio" name="garanzia_tipo" value="servizio" defaultChecked className="mt-0.5 accent-ambra2-500" />
               <span>Servizio del negozio<span className="block text-xs text-faint">In consegna nasce al 22%.</span></span>
             </label>
             <label className="flex items-start gap-2 rounded-xl border border-linea bg-carta px-3 py-2 text-sm">
-              <input type="radio" name="garanzia_tipo" value="polizza" className="mt-0.5 accent-[#A67C42]" />
+              <input type="radio" name="garanzia_tipo" value="polizza" className="mt-0.5 accent-ambra2-500" />
               <span>Polizza di compagnia<span className="block text-xs text-faint">In consegna nasce esente (fuori campo IVA).</span></span>
             </label>
           </fieldset>
@@ -591,7 +591,7 @@ export default function WizardBusta({
               name="stato"
               value="lavorazione"
               disabled={inCorso || !cliente || centraturaErr}
-              className="rounded-xl bg-ottone px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ottone-scuro disabled:opacity-50"
+              className="rounded-xl bg-ambra2-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ambra2-700 disabled:opacity-50"
             >
               {inCorso ? "Creo…" : "Crea busta"}
             </button>

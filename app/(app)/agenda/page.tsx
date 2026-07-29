@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Plus, Clock } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader, Card, ButtonLink, Badge, Vuoto, tintaFonte } from "@/components/ui";
+import { Icona } from "@/components/Icone";
 import { AzioniAppuntamento } from "@/components/AzioniAgenda";
 import { oraDi, oraFine, etichettaTipoApp, PillStatoApp } from "@/components/AgendaUI";
 import { ETICHETTE_FONTE, oggiRoma, istanteRomaISO } from "@/lib/utils";
@@ -107,6 +107,12 @@ export default async function AgendaPage({
       new Date(`${iso.slice(0, 10)}T12:00:00Z`)
     );
 
+  /* Navigazione del giorno: 44px pieni. Erano bersagli da 32 con un'icona da
+     16 dentro — su tablet si sbaglia giorno, e sbagliare giorno in agenda
+     costa una telefonata. */
+  const NAV_QUADRO =
+    "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-linea bg-white text-soft transition-colors duration-scatto hover:bg-carta";
+
   return (
     <>
       <PageHeader
@@ -114,22 +120,31 @@ export default async function AgendaPage({
         sotto={leggibile.charAt(0).toUpperCase() + leggibile.slice(1)}
         azione={
           <ButtonLink href={`/agenda/nuovo?data=${data}`} variante="accent">
-            <Plus size={16} /> Nuovo appuntamento
+            <Icona nome="piu" size={16} /> Nuovo appuntamento
           </ButtonLink>
         }
       />
 
       {/* §2 · Le richieste in sospeso da oggi in avanti. Se non ce ne sono, niente
-          striscia: nessuno spazio vuoto che ricorda che manca qualcosa. */}
+          striscia: nessuno spazio vuoto che ricorda che manca qualcosa.
+
+          Verde, non ambra: una richiesta dal portale è un ricavo che aspetta una
+          risposta — la stessa cosa di una busta pronta. L'ambra è l'azione, e
+          l'azione di questa schermata è «Nuovo appuntamento».
+
+          Il filetto a sinistra invece del bordo tutto attorno: la striscia non è
+          una scatola con dentro delle cose, è una cosa arrivata che va letta
+          prima del resto. E le AZIONI non stanno qui — stanno nel giorno. Da qui
+          si va al giorno, e nel giorno si decide. */}
       {sospesi.length > 0 && (
-        <Card className="mb-4 border-verde2-500/30 bg-verde2-50/40 !p-0">
-          <div className="flex items-center gap-2 border-b border-verde2-500/20 px-5 py-2.5">
-            <Clock size={15} className="text-verde2-700" />
+        <div className="mb-4 overflow-hidden rounded-r border-l-[3px] border-verde2-600 bg-verde2-50">
+          <div className="flex items-center gap-2 px-5 py-3">
+            <Icona nome="attesa" size={17} className="shrink-0 text-verde2-700" />
             <p className="text-sm font-semibold text-inchiostro">
               {sospesi.length} {sospesi.length === 1 ? "richiesta in sospeso" : "richieste in sospeso"}
             </p>
           </div>
-          <ul className="divide-y divide-verde2-500/15">
+          <ul className="divide-y divide-verde2-600/15 border-t border-verde2-600/15">
             {sospesi.map((s) => {
               const pr = prenSospByAppt.get(s.id);
               const giorno = s.inizio.slice(0, 10);
@@ -137,7 +152,7 @@ export default async function AgendaPage({
                 <li key={s.id}>
                   <Link
                     href={`/agenda?data=${giorno}`}
-                    className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-5 py-2.5 hover:bg-white/50"
+                    className="flex min-h-[44px] flex-wrap items-baseline gap-x-2 gap-y-0.5 px-5 py-2.5 transition-colors duration-scatto hover:bg-white/60"
                   >
                     <span className="text-sm font-semibold text-inchiostro">{giornoBreve(giorno)}</span>
                     <span className="f-mono text-sm text-soft">{oraDi(s.inizio)}</span>
@@ -154,18 +169,21 @@ export default async function AgendaPage({
               );
             })}
           </ul>
-        </Card>
+        </div>
       )}
 
       <div className="mb-4 flex items-center gap-2">
-        <Link href={`/agenda?data=${prec}`} className="rounded-lg border border-linea bg-white p-2 text-soft hover:bg-carta" aria-label="Giorno precedente">
-          <ChevronLeft size={16} />
+        <Link href={`/agenda?data=${prec}`} className={NAV_QUADRO} aria-label="Giorno precedente">
+          <Icona nome="freccia-sx" size={17} />
         </Link>
-        <Link href="/agenda" className="rounded-lg border border-linea bg-white px-4 py-2 text-sm font-semibold text-inchiostro hover:bg-carta">
+        <Link
+          href="/agenda"
+          className="inline-flex min-h-[44px] items-center justify-center rounded border border-linea bg-white px-4 text-sm font-semibold text-inchiostro transition-colors duration-scatto hover:bg-carta"
+        >
           Oggi
         </Link>
-        <Link href={`/agenda?data=${succ}`} className="rounded-lg border border-linea bg-white p-2 text-soft hover:bg-carta" aria-label="Giorno successivo">
-          <ChevronRight size={16} />
+        <Link href={`/agenda?data=${succ}`} className={NAV_QUADRO} aria-label="Giorno successivo">
+          <Icona nome="freccia-dx" size={17} />
         </Link>
       </div>
 
@@ -178,64 +196,88 @@ export default async function AgendaPage({
               const prendibile =
                 a.stato === "prenotato" && !!pren && pren.stato === "accettata" && !pren.cliente_id;
               return (
+                /* Il filetto c'è SEMPRE, trasparente quando non serve: così le
+                   righe restano allineate e la riga in attesa si stacca senza
+                   spostare di tre pixel tutte le altre. */
                 <div
                   key={a.id}
-                  className={`flex items-start gap-3 px-5 py-3.5${inAttesa ? " bg-verde2-50/40" : ""}`}
+                  className={`border-l-[3px] px-5 py-3.5 ${
+                    inAttesa ? "border-verde2-600 bg-verde2-50/60" : "border-transparent"
+                  }`}
                 >
-                  <div className="w-20 shrink-0">
-                    <p className="f-mono text-sm font-semibold text-inchiostro">{oraDi(a.inizio)}</p>
-                    <p className="f-mono text-[11px] text-faint">{oraFine(a.inizio, a.durata_minuti)}</p>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge tinta="neutro">{etichettaTipoApp(a.tipo)}</Badge>
-                      {a.cliente_id ? (
-                        <Link href={`/clienti/${a.cliente_id}`} className="text-sm font-semibold text-inchiostro hover:underline">
-                          {nomeCliente.get(a.cliente_id) ?? "Cliente"}
-                        </Link>
-                      ) : pren ? (
-                        <span className="text-sm font-semibold text-inchiostro">{pren.contatto_nome}</span>
+                  <div className="flex items-start gap-3">
+                    <div className="w-20 shrink-0">
+                      <p className="f-mono text-sm font-semibold text-inchiostro">{oraDi(a.inizio)}</p>
+                      <p className="f-mono text-[11px] text-soft">{oraFine(a.inizio, a.durata_minuti)}</p>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge tinta="neutro">{etichettaTipoApp(a.tipo)}</Badge>
+                        {a.cliente_id ? (
+                          <Link href={`/clienti/${a.cliente_id}`} className="text-sm font-semibold text-inchiostro hover:underline">
+                            {nomeCliente.get(a.cliente_id) ?? "Cliente"}
+                          </Link>
+                        ) : pren ? (
+                          <span className="text-sm font-semibold text-inchiostro">{pren.contatto_nome}</span>
+                        ) : (
+                          <span className="text-sm font-semibold text-soft">Impegno interno</span>
+                        )}
+                        {pren && (
+                          <Badge tinta={tintaFonte(a.fonte)}>{ETICHETTE_FONTE[a.fonte] ?? a.fonte}</Badge>
+                        )}
+                        {/* Prima era un pallino ambra da 8px con la spiegazione
+                            dietro un `title`. Su tablet il passaggio del mouse
+                            non esiste, quindi quell'avviso era invisibile a chi
+                            lo doveva leggere. Ora porta colore, icona E parola:
+                            nessuna informazione critica viaggia sul colore da
+                            sola, e chi non legge non è rallentato. */}
+                        {sovrappone.has(a.id) && (
+                          <Badge tinta="rosso">
+                            <span className="inline-flex items-center gap-1">
+                              <Icona nome="attenzione" size={12} />
+                              Si sovrappone
+                            </span>
+                          </Badge>
+                        )}
+                      </div>
+                      {/* §3 · chi ha prenotato (per le richieste): telefono, per conto di, servizio. */}
+                      {inAttesa && pren ? (
+                        <p className="mt-1 text-xs text-soft">
+                          <span className="f-mono">{pren.contatto_telefono}</span>
+                          {pren.per_conto_di ? ` · per ${pren.per_conto_di}` : ""}
+                          {pren.servizio_codice && nomeServizio.get(pren.servizio_codice)
+                            ? ` · ${nomeServizio.get(pren.servizio_codice)}`
+                            : ""}
+                        </p>
                       ) : (
-                        <span className="text-sm font-semibold text-soft">Impegno interno</span>
-                      )}
-                      {pren && (
-                        <Badge tinta={tintaFonte(a.fonte)}>{ETICHETTE_FONTE[a.fonte] ?? a.fonte}</Badge>
-                      )}
-                      {sovrappone.has(a.id) && (
-                        <span title="Si sovrappone" className="inline-block h-2 w-2 rounded-full bg-rosso2-500" />
+                        <p className="mt-1 text-xs text-soft">
+                          {a.utente_id && nomeUtente.get(a.utente_id) ? `con ${nomeUtente.get(a.utente_id)}` : ""}
+                          {a.riferimento ? ` · ${a.riferimento}` : ""}
+                        </p>
                       )}
                     </div>
-                    {/* §3 · chi ha prenotato (per le richieste): telefono, per conto di, servizio. */}
-                    {inAttesa && pren ? (
-                      <p className="mt-0.5 text-xs text-soft">
-                        <span className="f-mono">{pren.contatto_telefono}</span>
-                        {pren.per_conto_di ? ` · per ${pren.per_conto_di}` : ""}
-                        {pren.servizio_codice && nomeServizio.get(pren.servizio_codice)
-                          ? ` · ${nomeServizio.get(pren.servizio_codice)}`
-                          : ""}
-                      </p>
-                    ) : (
-                      <p className="mt-0.5 text-xs text-faint">
-                        {a.utente_id && nomeUtente.get(a.utente_id) ? `con ${nomeUtente.get(a.utente_id)}` : ""}
-                        {a.riferimento ? ` · ${a.riferimento}` : ""}
-                      </p>
-                    )}
+                    {/* Lo stato sta sempre in alto a destra, in ogni larghezza:
+                        è l'unica cosa che si cerca da lontano e non deve mai
+                        cambiare posto (modello «elenco denso»). */}
+                    <div className="shrink-0">
+                      <PillStatoApp stato={a.stato} />
+                    </div>
                   </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <PillStatoApp stato={a.stato} />
-                    <AzioniAppuntamento
-                      id={a.id}
-                      stato={a.stato}
-                      prenotazioneId={pren?.id}
-                      prendibile={prendibile}
-                    />
-                  </div>
+                  {/* Le azioni prendono la riga intera, sotto il contenuto.
+                      Prima stavano incolonnate a destra sotto la pastiglia, in
+                      bottoni da 26px con un campo di testo in mezzo. */}
+                  <AzioniAppuntamento
+                    id={a.id}
+                    stato={a.stato}
+                    prenotazioneId={pren?.id}
+                    prendibile={prendibile}
+                  />
                 </div>
               );
             })}
           </Card>
           {completati + mancati > 0 && (
-            <p className="mt-3 text-xs text-faint">
+            <p className="mt-3 text-xs text-soft">
               {completati} completati · {mancati} non presentati
             </p>
           )}
@@ -246,7 +288,7 @@ export default async function AgendaPage({
           testo="Nessun appuntamento per questo giorno."
           azione={
             <ButtonLink href={`/agenda/nuovo?data=${data}`} variante="ghost">
-              <Plus size={16} /> Nuovo appuntamento
+              <Icona nome="piu" size={16} /> Nuovo appuntamento
             </ButtonLink>
           }
         />

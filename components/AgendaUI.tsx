@@ -4,6 +4,7 @@ import {
   TIPI_RICHIAMO,
   statoDi,
 } from "@/lib/utils";
+import { Badge } from "@/components/ui";
 
 /** Ora HH:MM di PARETE italiana da un timestamp ISO (Europe/Rome, non UTC del
  *  processo): l'appuntamento delle 10:00 si legge «10:00» anche in produzione,
@@ -31,14 +32,33 @@ export function etichettaTipoRichiamo(tipo: string): string {
   return TIPI_RICHIAMO[tipo] ?? tipo;
 }
 
+/**
+ * Tinta della pastiglia di stato, dal sistema visivo.
+ *
+ * L'ETICHETTA resta il vocabolario di `lib/utils` (`STATI_APPUNTAMENTO`): il
+ * nome dello stato è un dato, non una scelta di design. Il COLORE invece è
+ * nostro, e per questo non lo leggiamo più dagli esadecimali scritti a mano
+ * dentro quella lista — che restano lì, intatti, perché `lib/` è fuori
+ * perimetro, ma non pilotano più questa pastiglia.
+ *
+ * La regola è quella di sistema: si colora il lavoro da fare, non lo stato.
+ *  · in_attesa → VERDE. Era ottone «per saltare all'occhio» (G8 §3). L'ottone
+ *    non esiste più, e una richiesta dal portale è la stessa cosa di una busta
+ *    pronta: qualcuno aspetta che tu faccia una mossa. È il verde a dirlo.
+ *  · prenotato → blu: in agenda, non tocca a te adesso.
+ *  · completato e annullato → grigi. Sono finiti: si togliono di mezzo. Un
+ *    appuntamento annullato non è un guasto, è una cosa che succede.
+ *  · mancato → rosso. È l'unico vero buco: uno slot che nessuno ha usato.
+ */
+const TINTA_STATO_APP: Record<string, "verde" | "blu" | "neutro" | "rosso"> = {
+  in_attesa: "verde",
+  prenotato: "blu",
+  completato: "neutro",
+  mancato: "rosso",
+  annullato: "neutro",
+};
+
 export function PillStatoApp({ stato }: { stato: string }) {
   const s = statoDi(STATI_APPUNTAMENTO, stato);
-  return (
-    <span
-      className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
-      style={{ background: s.bg, color: s.fg }}
-    >
-      {s.label}
-    </span>
-  );
+  return <Badge tinta={TINTA_STATO_APP[stato] ?? "neutro"}>{s.label}</Badge>;
 }
